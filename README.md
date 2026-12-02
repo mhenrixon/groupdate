@@ -32,9 +32,9 @@ For MySQL and MariaDB, also follow [these instructions](#additional-instructions
 ```ruby
 User.group_by_day(:created_at).count
 # {
-#   Wed, 01 Jan 2025 => 50,
-#   Thu, 02 Jan 2025 => 100,
-#   Fri, 03 Jan 2025 => 34
+#   Thu, 01 Jan 2026 => 50,
+#   Fri, 02 Jan 2026 => 100,
+#   Sat, 03 Jan 2026 => 34
 # }
 ```
 
@@ -75,9 +75,9 @@ or
 ```ruby
 User.group_by_week(:created_at, time_zone: "Pacific Time (US & Canada)").count
 # {
-#   Sun, 05 Jan 2025 => 70,
-#   Sun, 12 Jan 2025 => 54,
-#   Sun, 19 Jan 2025 => 80
+#   Sun, 04 Jan 2026 => 70,
+#   Sun, 11 Jan 2026 => 54,
+#   Sun, 18 Jan 2026 => 80
 # }
 ```
 
@@ -154,8 +154,8 @@ To get keys in a different format, use:
 ```ruby
 User.group_by_month(:created_at, format: "%b %Y").count
 # {
-#   "Jan 2025" => 10
-#   "Feb 2025" => 12
+#   "Jan 2026" => 10
+#   "Feb 2026" => 12
 # }
 ```
 
@@ -254,10 +254,18 @@ users.group_by_day { |u| u.created_at }.to_h { |k, v| [k, v.count] }
 
 ### For MySQL and MariaDB
 
-[Time zone support](https://dev.mysql.com/doc/refman/8.0/en/time-zone-support.html) must be installed on the server.
+[Time zone support](https://dev.mysql.com/doc/refman/9.7/en/time-zone-support.html) must be installed on the server.
+
+For MySQL, use:
 
 ```sh
 mysql_tzinfo_to_sql /usr/share/zoneinfo | mysql -u root mysql
+```
+
+For MariaDB, use:
+
+```sh
+mariadb-tzinfo-to-sql /usr/share/zoneinfo | mariadb -u root mysql
 ```
 
 You can confirm it worked with:
